@@ -40,7 +40,7 @@ if df_filtrado.empty:
     st.stop()
 
 # === Escaneo de códigos ===
-procesar_escaneo(stock_teorico_eri)
+procesar_escaneo(stock_teorico_eri, data)
 
 # === Reporte ERI ===
 mostrar_reporte_eri(stock_teorico_eri)
@@ -52,7 +52,6 @@ mostrar_reporte_eru(stock_teorico_eri)
 mostrar_reporte_general()
 
 
+# Verificación silenciosa de dependencias
 if importlib.util.find_spec("kaleido") is None:
-    st.error("❌ Kaleido no está instalado correctamente.")
-else:
-    st.success("✅ Kaleido está instalado y listo.")
+    st.toast("⚠️ Falta la dependencia 'kaleido' para exportar gráficos.", icon="⚙️")
